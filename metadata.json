@@ -1,0 +1,5 @@
+{
+  "name": "L'ESSENCE Haute Parfumerie",
+  "description": "A luxury perfume boutique experience with AI-powered voice consultations.",
+  "requestFramePermissions": ["microphone"]
+}
