@@ -1,6 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ShoppingBag, X, Phone } from 'lucide-react';
+import { createClient } from '@supabase/supabase-js';
+
+// --- Supabase Config ---
+const SB_URL = import.meta.env.VITE_SUPABASE_URL || '';
+const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+const supabase = (SB_URL && SB_KEY) ? createClient(SB_URL, SB_KEY) : null;
+
 
 // --- Data Initializer ---
 
@@ -46,17 +53,17 @@ const Navbar = ({ isAdmin, setIsAdmin, isDark, toggleTheme }: any) => (
         {isDark ? '☀️' : '🌙'}
       </button>
     </div>
-    <div className={`text-2xl font-serif tracking-[0.2em] cursor-pointer ${isDark ? 'text-white' : 'text-primary'}`} onClick={() => setIsAdmin(false)}>L'ESSENCE</div>
-    <div className="flex-1 flex justify-end items-center gap-6">
+    <div className={`text-xl sm:text-2xl font-serif tracking-[0.1em] sm:tracking-[0.2em] cursor-pointer ${isDark ? 'text-white' : 'text-primary'}`} onClick={() => setIsAdmin(false)}>L'ESSENCE</div>
+    <div className="flex-1 flex justify-end items-center gap-3 sm:gap-6">
       <button 
         onClick={() => setIsAdmin(!isAdmin)}
-        className={`font-serif tracking-widest uppercase text-[10px] transition-colors border px-3 py-1 rounded ${isDark ? 'text-white/70 border-white/20 hover:text-white' : 'text-outline border-outline/20 hover:text-primary'}`}
+        className={`font-serif tracking-widest uppercase text-[9px] sm:text-[10px] transition-colors border px-2 sm:px-3 py-1 rounded ${isDark ? 'text-white/70 border-white/20 hover:text-white' : 'text-outline border-outline/20 hover:text-primary'}`}
       >
         {isAdmin ? 'View Site' : 'Admin'}
       </button>
       {!isAdmin && (
         <button className={`${isDark ? 'text-white' : 'text-primary'} hover:scale-110 transition-transform`}>
-          <ShoppingBag size={20} />
+          <ShoppingBag size={18} className="sm:w-[20px] sm:h-[20px]" />
         </button>
       )}
     </div>
@@ -79,13 +86,13 @@ const Hero = ({ isDark }: { isDark: boolean }) => (
       transition={{ duration: 1 }}
       className="relative z-10 text-center px-6 max-w-4xl"
     >
-      <span className={`font-sans text-xs uppercase tracking-[0.4em] mb-6 block ${isDark ? 'text-white/50' : 'text-outline'}`}>Maison de Fragrance</span>
-      <h1 className={`font-serif text-6xl md:text-8xl mb-8 leading-tight transition-colors ${isDark ? 'text-white' : 'text-black'}`}>La Esencia del Lujo</h1>
-      <p className={`font-sans text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed transition-colors ${isDark ? 'text-white/70' : 'text-outline'}`}>
+      <span className={`font-sans text-[10px] sm:text-xs uppercase tracking-[0.3em] sm:tracking-[0.4em] mb-4 sm:mb-6 block ${isDark ? 'text-white/50' : 'text-outline'}`}>Maison de Fragrance</span>
+      <h1 className={`font-serif text-4xl sm:text-6xl md:text-8xl mb-6 sm:mb-8 leading-tight transition-colors ${isDark ? 'text-white' : 'text-black'}`}>La Esencia del Lujo</h1>
+      <p className={`font-sans text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 sm:mb-12 leading-relaxed transition-colors ${isDark ? 'text-white/70' : 'text-outline'}`}>
         Descubre aromas que definen tu presencia. Una curaduría de notas raras y cristales tallados a mano.
       </p>
       <a
-        className={`inline-block px-12 py-5 font-bold tracking-widest uppercase rounded-full shadow-2xl hover:scale-105 transition-all ${isDark ? 'bg-white text-black' : 'bg-black text-white'}`}
+        className={`inline-block px-8 sm:px-12 py-4 sm:py-5 font-bold tracking-widest uppercase rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all text-xs sm:text-base ${isDark ? 'bg-white text-black' : 'bg-black text-white'}`}
         href="#catalog"
       >
         Ver Colección
@@ -109,7 +116,7 @@ const ProductCard = ({ name, price, type, description, image, isAdmin, onDelete,
         <X size={16} />
       </button>
     )}
-    <div className={`aspect-[4/5] overflow-hidden rounded-2xl relative h-72 ${isDark ? 'bg-white/5' : 'bg-black/5'}`}>
+    <div className={`aspect-[4/5] overflow-hidden rounded-2xl relative h-60 sm:h-72 ${isDark ? 'bg-white/5' : 'bg-black/5'}`}>
       <img
         alt={name}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -162,9 +169,9 @@ const WhatsAppButton = () => (
     href="https://wa.me/18494353412"
     target="_blank"
     rel="noopener noreferrer"
-    className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform shadow-[0_0_20px_rgba(37,211,102,0.4)]"
+    className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 w-14 h-14 sm:w-16 sm:h-16 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-transform shadow-[0_0_20px_rgba(37,211,102,0.4)]"
   >
-    <Phone size={30} fill="currentColor" />
+    <Phone size={24} className="sm:w-[30px] sm:h-[30px]" fill="currentColor" />
   </a>
 );
 
@@ -175,7 +182,7 @@ const Login = ({ onLogin, onCancel }: any) => {
 
   const handleSubmit = (e: any) => {
     e.preventDefault();
-    if (user === 'HONY' && password === '12345') {
+    if (user === 'ALAN' && password === '1234') {
       onLogin();
     } else {
       setError('Credenciales incorrectas');
@@ -183,8 +190,8 @@ const Login = ({ onLogin, onCancel }: any) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-surface/95 backdrop-blur-xl">
-      <div className="bg-surface-container-high w-full max-w-sm rounded-2xl p-8 border border-outline-variant/30 shadow-2xl">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-surface/95 backdrop-blur-xl">
+      <div className="bg-surface-container-high w-full max-w-sm rounded-2xl p-6 sm:p-8 border border-outline-variant/30 shadow-2xl">
         <div className="text-center mb-8">
           <h2 className="font-serif text-3xl text-primary mb-2">Acceso Admin</h2>
           <p className="text-xs uppercase tracking-widest text-outline">L'Essence OLTATIVE</p>
@@ -239,16 +246,50 @@ const Dashboard = ({ products, onAdd, onDelete, onExit, isDark }: any) => {
           <h2 className="font-serif text-4xl text-primary">Dashboard</h2>
           <button onClick={onExit} className={`px-6 py-2 border uppercase tracking-widest text-xs ${isDark ? 'border-primary/50 text-primary' : 'border-primary/30 text-primary'}`}>Cerrar Sesión</button>
         </div>
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div className={`p-8 rounded-2xl border h-fit sticky top-32 ${isDark ? 'bg-white/5 border-white/10' : 'bg-surface-container-high border-outline-variant/30'}`}>
             <h3 className="font-serif text-xl mb-6">Nuevo Producto</h3>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <input type="text" placeholder="Nombre" value={newProduct.name} onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })} className={`w-full p-3 outline-none ${isDark ? 'bg-white/5 border-white/10' : 'bg-surface border-outline-variant/30'}`} />
-              <input type="text" placeholder="Precio" value={newProduct.price} onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })} className={`w-full p-3 outline-none ${isDark ? 'bg-white/5 border-white/10' : 'bg-surface border-outline-variant/30'}`} />
-              <input type="text" placeholder="Tipo" value={newProduct.type} onChange={(e) => setNewProduct({ ...newProduct, type: e.target.value })} className={`w-full p-3 outline-none ${isDark ? 'bg-white/5 border-white/10' : 'bg-surface border-outline-variant/30'}`} />
-              <textarea placeholder="Descripción" value={newProduct.description} onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })} className={`w-full p-3 outline-none h-24 ${isDark ? 'bg-white/5 border-white/10' : 'bg-surface border-outline-variant/30'}`} />
-              <input type="file" accept="image/*" onChange={handleImageChange} className="w-full text-xs" />
-              <button type="submit" className="w-full py-4 bg-primary text-on-primary font-bold uppercase tracking-widest">Agregar</button>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <input type="text" placeholder="Nombre" value={newProduct.name} onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })} className={`w-full p-4 rounded-xl outline-none border transition-all ${isDark ? 'bg-white/5 border-white/10 focus:border-white/30' : 'bg-surface border-outline-variant/30 focus:border-primary/30'}`} />
+              <input type="text" placeholder="Precio" value={newProduct.price} onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })} className={`w-full p-4 rounded-xl outline-none border transition-all ${isDark ? 'bg-white/5 border-white/10 focus:border-white/30' : 'bg-surface border-outline-variant/30 focus:border-primary/30'}`} />
+              <input type="text" placeholder="Tipo" value={newProduct.type} onChange={(e) => setNewProduct({ ...newProduct, type: e.target.value })} className={`w-full p-4 rounded-xl outline-none border transition-all ${isDark ? 'bg-white/5 border-white/10 focus:border-white/30' : 'bg-surface border-outline-variant/30 focus:border-primary/30'}`} />
+              <textarea placeholder="Descripción" value={newProduct.description} onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })} className={`w-full p-4 rounded-xl outline-none border h-24 transition-all resize-none ${isDark ? 'bg-white/5 border-white/10 focus:border-white/30' : 'bg-surface border-outline-variant/30 focus:border-primary/30'}`} />
+              
+              <div className="space-y-2">
+                <label className={`text-[10px] uppercase tracking-[0.2em] font-bold ${isDark ? 'text-white/40' : 'text-outline'}`}>Imagen del Producto</label>
+                <div className={`relative group border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-12 transition-all cursor-pointer min-h-[250px] ${isDark ? 'border-white/10 hover:border-white/30 hover:bg-white/5' : 'border-black/10 hover:border-primary/30 hover:bg-primary/5'}`}>
+                  {newProduct.image ? (
+                    <div className="relative w-full aspect-square overflow-hidden rounded-xl">
+                      <img src={newProduct.image} className="w-full h-full object-cover" alt="Preview" />
+                      <button 
+                        type="button" 
+                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); setNewProduct({ ...newProduct, image: '' }); }}
+                        className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full shadow-lg hover:scale-110 transition-transform"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 transition-transform group-hover:scale-110 ${isDark ? 'bg-white/10' : 'bg-black/5'}`}>
+                        <span className="text-4xl font-light text-primary">+</span>
+                      </div>
+                      <span className="text-sm font-sans font-bold tracking-wider text-center uppercase">Subir Foto del Producto</span>
+                      <p className="text-[10px] text-outline mt-2 text-center">Click o arrastra para seleccionar</p>
+                    </>
+                  )}
+                  <input 
+                    type="file" 
+                    accept="image/*" 
+                    onChange={handleImageChange} 
+                    className="absolute inset-0 opacity-0 cursor-pointer" 
+                  />
+                </div>
+              </div>
+
+              <button type="submit" className="w-full py-5 bg-primary text-on-primary font-bold uppercase tracking-widest rounded-xl shadow-xl active:scale-[0.98] transition-all text-sm">
+                Guardar Producto
+              </button>
             </form>
           </div>
           <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -260,12 +301,7 @@ const Dashboard = ({ products, onAdd, onDelete, onExit, isDark }: any) => {
   );
 };
 
-import { createClient } from '@supabase/supabase-js';
-
-// --- Global Supabase Shared Presence ---
-const SB_URL = import.meta.env.VITE_SUPABASE_URL || '';
-const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-const supabase = (SB_URL && SB_KEY) ? createClient(SB_URL, SB_KEY) : null;
+// --- Main App Component ---
 
 export default function App() {
   const [products, setProducts] = useState<any[]>(INITIAL_PRODUCTS);
